@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100c08">
+    <meta name="description" content="관상과 질의응답으로 운명에 어울리는 이름을 추천하는 모바일 게임 스타일 작명 앱">
+    <title>천명각 - 하늘이 내린 이름</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="app" class="app" aria-live="polite">
+      <section class="scene" aria-label="천명각 작명소">
+        <img id="mainImage" class="scene-image" src="assets/main-image.png" alt="어두운 작명소 안에서 무당이 수정구를 앞에 두고 앉아 있는 장면">
+        <div class="scene-fallback" aria-hidden="true">
+          <div class="paper-sign">天命閣</div>
+          <div class="moon-chart"></div>
+          <div class="fortune-teller">
+            <div class="veil"></div>
+            <div class="face"></div>
+            <div class="robe"></div>
+          </div>
+          <div class="crystal"></div>
+          <div class="lantern left">名</div>
+          <div class="lantern right">命</div>
+        </div>
+
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="top-hud">
+          <p class="eyebrow">하늘이 내린 이름</p>
+          <h1>천명각</h1>
+        </div>
+
+        <div class="oracle-anchor">
+          <div id="speechBubble" class="speech-bubble">
+            <span id="speechText"></span>
+          </div>
+        </div>
+
+        <section id="panel" class="panel" aria-label="진행 영역">
+          <div id="startView" class="view is-active">
+            <button id="startButton" class="primary-button" type="button">운명 시작하기</button>
+          </div>
+
+          <div id="faceView" class="view">
+            <div class="camera-frame">
+              <video id="camera" autoplay playsinline muted></video>
+              <canvas id="snapshot" width="480" height="360"></canvas>
+              <div id="scanOverlay" class="scan-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="control-row">
+              <button id="cameraButton" class="secondary-button" type="button">카메라 켜기</button>
+              <label class="file-button">
+                사진 올리기
+                <input id="photoInput" type="file" accept="image/*">
+              </label>
+              <button id="analyzeButton" class="primary-button" type="button" disabled>관상 확인</button>
+            </div>
+            <dl id="featureList" class="feature-list"></dl>
+          </div>
+
+          <div id="questionView" class="view">
+            <div class="progress">
+              <span id="questionCount">1 / 4</span>
+              <div class="progress-track"><i id="progressBar"></i></div>
+            </div>
+            <label class="answer-label" for="answerInput">답변</label>
+            <textarea id="answerInput" rows="4" placeholder="떠오르는 대로 적어줘. 짧아도 괜찮아."></textarea>
+            <button id="answerButton" class="primary-button" type="button">답하기</button>
+          </div>
+
+          <div id="loadingView" class="view">
+            <div class="ritual-loader" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div id="resultView" class="view result-view">
+            <p class="result-label">추천 이름</p>
+            <h2 id="resultName"></h2>
+            <p id="resultMeaning" class="result-meaning"></p>
+            <div id="resultTags" class="tag-list"></div>
+            <button id="restartButton" class="secondary-button" type="button">다시 작명하기</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="readingSection" class="reading-section" aria-label="이름 해석">
+        <div class="reading-inner">
+          <p class="eyebrow">해석</p>
+          <h2>왜 이 이름인가</h2>
+          <div id="readingCards" class="reading-cards"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
